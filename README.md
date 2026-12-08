@@ -2,6 +2,8 @@
 
 # RiffPlayer
 
+**English** | [Türkçe](README.tr.md)
+
 A self-hosted music server with a polished first-party web client, an Android app, and full Subsonic API compatibility. Stream your own music library from anywhere — use RiffPlayer's built-in web app, the Flutter Android app, or any Subsonic-compatible client (Amperfy, Symfonium, DSub, Feishin, …).
 
 ## Screenshots
