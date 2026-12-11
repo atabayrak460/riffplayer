@@ -172,24 +172,25 @@ All runtime configuration is via environment variables. Everything else is in th
 - Flutter SDK ≥ 3.22 (for mobile only)
 
 ```bash
-# Install all workspace dependencies
-npm install
+# Install the workspace dependencies from the lockfile (run from the repo root)
+npm ci
 
-# Start the API server (port 4533, hot-reload)
+# Terminal 1: start the API server (port 4533, hot-reload)
 npm run server
 
-# Start the web dev server (port 5173, proxies /rest and /api to 4533)
+# Terminal 2: start the web dev server (port 5173, proxies /rest and /api to 4533)
 npm run web
 
 # Run server tests
 npm test --workspace=server
 
-# Type-check server
-npm run -w server build
-
-# Type-check web
-cd web && npx tsc --noEmit
+# Type-check both workspaces without emitting build files
+npm exec --workspace=server -- tsc --noEmit
+npm exec --workspace=web -- tsc --noEmit
 ```
+
+Once both dev servers are running, open the Vite URL printed by `npm run web`
+(normally <http://localhost:5173>). Run tests and type checks in a separate terminal.
 
 ### Project layout
 
