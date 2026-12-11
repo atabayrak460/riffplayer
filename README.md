@@ -57,7 +57,7 @@ A self-hosted music server with a polished first-party web client, an Android ap
 - **Year-end Wrapped** — top tracks, artists, albums, total hours, plays-by-month chart; optional Ollama AI narrative summary
 - **Device picker** — speaker button in the player: see your other devices, send playback to one, or control what another device plays
 - **Media Session API** — lock-screen metadata and transport controls in supported browsers
-- **Workbox service worker** — cover art cached for offline browsing
+- **Workbox service worker** — caches the web app, cover art and some previously loaded library data to bridge brief connection drops. It does not cache audio for offline playback; use the Android app's explicit downloads for that.
 
 ### Mobile (Flutter — Android)
 - **Background playback** with lock-screen controls and skip shortcuts (`audio_service` + `just_audio`)
