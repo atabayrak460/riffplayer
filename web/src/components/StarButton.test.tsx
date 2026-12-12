@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { useToastStore } from '../store/toast';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -18,6 +19,7 @@ vi.mock('../api/subsonic', () => ({
 const { star, unstar } = await import('../api/subsonic');
 
 beforeEach(() => {
+  useToastStore.getState().dismiss();
   useFavoritesStore.setState({ starred: {} });
   vi.clearAllMocks();
 });
@@ -44,7 +46,7 @@ describe('StarButton', () => {
     expect(screen.getByTitle('Remove from favourites')).toBeInTheDocument();
   });
 
-  it('reverts the optimistic update if the API call fails', async () => {
+  it('reverts the optimistic update and shows feedback if the API call fails', async () => {
     vi.mocked(star).mockRejectedValueOnce(new Error('network error'));
     const user = userEvent.setup();
     render(<StarButton starred={false} opts={{ id: 't1' }} />);
@@ -52,6 +54,7 @@ describe('StarButton', () => {
     await user.click(screen.getByTitle('Add to favourites'));
 
     expect(await screen.findByTitle('Add to favourites')).toBeInTheDocument();
+    expect(useToastStore.getState().message).toBe("Couldn't add to favourites");
   });
 
   it('clicking an already-starred button calls unstar', async () => {

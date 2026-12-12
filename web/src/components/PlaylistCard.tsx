@@ -1,3 +1,4 @@
+import { useToastStore } from '../store/toast';
 import { Link } from 'react-router-dom';
 import { getPlaylist } from '../api/subsonic';
 import { usePlayerStore } from '../store/player';
@@ -30,7 +31,7 @@ export function PlaylistCard({ pl, onDelete }: Props) {
       const full = await getPlaylist(pl.id);
       playQueue(full.entry ?? []);
     } catch {
-      // ignore
+      useToastStore.getState().show("Couldn't start playlist playback");
     }
   };
 

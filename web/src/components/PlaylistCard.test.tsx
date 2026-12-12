@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { useToastStore } from '../store/toast';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -31,6 +32,7 @@ function renderCard(playlist = pl(), onDelete = vi.fn()) {
 }
 
 beforeEach(() => {
+  useToastStore.getState().dismiss();
   vi.restoreAllMocks();
   playQueue.mockClear();
   requestDownload.mockClear();
@@ -72,13 +74,14 @@ describe('PlaylistCard', () => {
     expect(screen.queryByTitle('Play')).not.toBeInTheDocument();
   });
 
-  it('does not start playback when fetching the playlist fails', async () => {
+  it('shows feedback without starting playback when fetching the playlist fails', async () => {
     vi.spyOn(subsonic, 'getPlaylist').mockRejectedValue(new Error('offline'));
     renderCard();
 
     await userEvent.click(screen.getByTitle('Play'));
 
     expect(playQueue).not.toHaveBeenCalled();
+    expect(useToastStore.getState().message).toBe("Couldn't start playlist playback");
   });
 
   it('right-click → Download requests a playlist download with the full track list', async () => {

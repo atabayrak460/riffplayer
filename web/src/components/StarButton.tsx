@@ -1,3 +1,4 @@
+import { useToastStore } from '../store/toast';
 import { useEffect, useState } from 'react';
 import { star, unstar } from '../api/subsonic';
 import { useFavoritesStore, selectStarred, type FavoriteType } from '../store/favorites';
@@ -40,6 +41,7 @@ export function StarButton({ starred: initialStarred, onToggle, opts, className 
       onToggle?.(next);
     } catch {
       setGlobalStarred(type, id, !next); // revert on failure
+      useToastStore.getState().show(next ? "Couldn't add to favourites" : "Couldn't remove from favourites");
     } finally {
       setLoading(false);
     }

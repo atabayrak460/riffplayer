@@ -1,3 +1,4 @@
+import { useToastStore } from '../../store/toast';
 import { useQuery } from '@tanstack/react-query';
 import { getLastPlayed, getAlbum, getAlbumList } from '../../api/subsonic';
 import { usePlayerStore } from '../../store/player';
@@ -21,7 +22,7 @@ export function ContinueListeningSection() {
       const idx = songs.findIndex((s) => s.id === lastPlayed.id);
       playQueue(songs, idx === -1 ? 0 : idx);
     } catch {
-      // ignore — nothing to resume if the album lookup fails
+      useToastStore.getState().show("Couldn't resume playback");
     }
   };
 
