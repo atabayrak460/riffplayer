@@ -140,7 +140,7 @@ export function PlayerBar() {
   const moreOptionsButton = (
     <button
       onClick={(e) => openAt(e, menuItems)}
-      title="More options"
+      title="More options" aria-label="More options"
       className="text-zinc-400 hover:text-zinc-50 transition-colors flex-shrink-0"
     >
       <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -154,6 +154,8 @@ export function PlayerBar() {
       <button
         onClick={toggleShuffle}
         title="Shuffle"
+        aria-label="Shuffle"
+        aria-pressed={shuffle}
         className={`transition-colors ${shuffle ? 'text-brand' : 'text-zinc-400 hover:text-zinc-50'}`}
       >
         <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -161,7 +163,7 @@ export function PlayerBar() {
         </svg>
       </button>
 
-      <button onClick={prev} title="Previous" className="text-zinc-400 hover:text-zinc-50 transition-colors">
+      <button onClick={prev} title="Previous" aria-label="Previous" className="text-zinc-400 hover:text-zinc-50 transition-colors">
         <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
           <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" />
         </svg>
@@ -169,7 +171,7 @@ export function PlayerBar() {
 
       <button
         onClick={togglePlay}
-        title={playing ? 'Pause' : 'Play'}
+        title={playing ? 'Pause' : 'Play'} aria-label={playing ? 'Pause' : 'Play'}
         className="w-9 h-9 bg-zinc-50 rounded-full flex items-center justify-center hover:scale-105 transition-transform"
       >
         {playing ? (
@@ -183,7 +185,7 @@ export function PlayerBar() {
         )}
       </button>
 
-      <button onClick={next} title="Next" className="text-zinc-400 hover:text-zinc-50 transition-colors">
+      <button onClick={next} title="Next" aria-label="Next" className="text-zinc-400 hover:text-zinc-50 transition-colors">
         <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
           <path d="M6 18l8.5-6L6 6v12zm2.5-6 5.5 4V8z M16 6h2v12h-2z" />
         </svg>
@@ -192,6 +194,8 @@ export function PlayerBar() {
       <button
         onClick={toggleRepeat}
         title={`Repeat: ${repeatMode}`}
+        aria-label={`Repeat: ${repeatMode}`}
+        aria-pressed={repeatMode !== 'off'}
         className={`relative transition-colors ${
           repeatMode !== 'off' ? 'text-brand' : 'text-zinc-400 hover:text-zinc-50'
         }`}
@@ -265,7 +269,7 @@ export function PlayerBar() {
       <footer data-lyrics-keep-open className="hidden md:flex h-20 border-t border-zinc-800 bg-zinc-950 items-center px-4 gap-4 relative z-20">
         {/* Left: now playing info */}
         <div className="flex items-center gap-3 w-64 min-w-0 flex-shrink-0">
-          <button onClick={() => setMobileExpanded(true)} title="Expand" className="relative flex-shrink-0 group">
+          <button onClick={() => setMobileExpanded(true)} title="Expand" aria-label="Expand" className="relative flex-shrink-0 group">
             <CoverArt
               id={currentSong.coverArt}
               size={56}
@@ -311,14 +315,14 @@ export function PlayerBar() {
           <DevicePicker />
           <button
             onClick={toggleLyrics}
-            title="Lyrics"
+            title="Lyrics" aria-label="Lyrics"
             className={`transition-colors ${showLyrics ? 'text-brand' : 'text-zinc-400 hover:text-zinc-50'}`}
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
             </svg>
           </button>
-          <Link to="/queue" title="Queue" className="text-zinc-400 hover:text-zinc-50 transition-colors">
+          <Link to="/queue" title="Queue" aria-label="Queue" className="text-zinc-400 hover:text-zinc-50 transition-colors">
             <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h10M4 18h7" />
             </svg>
@@ -345,7 +349,7 @@ export function PlayerBar() {
               <p className="text-xs text-zinc-400 truncate">{currentSong.artist}</p>
             </div>
           </button>
-          <button onClick={togglePlay} title={playing ? 'Pause' : 'Play'} className="flex-shrink-0 p-1">
+          <button onClick={togglePlay} title={playing ? 'Pause' : 'Play'} aria-label={playing ? 'Pause' : 'Play'} className="flex-shrink-0 p-1">
             {playing ? (
               <svg className="w-7 h-7 text-zinc-50" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
@@ -356,7 +360,7 @@ export function PlayerBar() {
               </svg>
             )}
           </button>
-          <button onClick={next} title="Next" className="flex-shrink-0 p-1 text-zinc-300">
+          <button onClick={next} title="Next" aria-label="Next" className="flex-shrink-0 p-1 text-zinc-300">
             <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
               <path d="M6 18l8.5-6L6 6v12zm2.5-6 5.5 4V8z M16 6h2v12h-2z" />
             </svg>
@@ -381,7 +385,7 @@ export function PlayerBar() {
       {mobileExpanded && (
         <div data-lyrics-keep-open data-testid="mobile-expanded-sheet" className="fixed inset-0 bg-zinc-950 z-50 flex flex-col">
           <div className="flex items-center justify-end px-4 pt-[calc(env(safe-area-inset-top)+12px)] pb-2 flex-shrink-0">
-            <button onClick={() => setMobileExpanded(false)} title="Close" className="text-zinc-400 hover:text-zinc-50 transition-colors">
+            <button onClick={() => setMobileExpanded(false)} title="Close" aria-label="Close" className="text-zinc-400 hover:text-zinc-50 transition-colors">
               <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
               </svg>
@@ -397,7 +401,7 @@ export function PlayerBar() {
               <>
                 <div className="flex items-center justify-center gap-3 mb-4">
                   {prevSong ? (
-                    <button onClick={prev} title={`Previous: ${prevSong.title}`} className="flex-shrink-0 opacity-40 hover:opacity-70 transition-opacity">
+                    <button onClick={prev} title={`Previous: ${prevSong.title}`} aria-label={`Previous: ${prevSong.title}`} className="flex-shrink-0 opacity-40 hover:opacity-70 transition-opacity">
                       <CoverArt id={prevSong.coverArt} size={120} className="w-16 h-16 rounded-lg object-cover" alt={prevSong.title} />
                     </button>
                   ) : (
@@ -410,7 +414,7 @@ export function PlayerBar() {
                     alt={currentSong.title}
                   />
                   {nextSong ? (
-                    <button onClick={next} title={`Next: ${nextSong.title}`} className="flex-shrink-0 opacity-40 hover:opacity-70 transition-opacity">
+                    <button onClick={next} title={`Next: ${nextSong.title}`} aria-label={`Next: ${nextSong.title}`} className="flex-shrink-0 opacity-40 hover:opacity-70 transition-opacity">
                       <CoverArt id={nextSong.coverArt} size={120} className="w-16 h-16 rounded-lg object-cover" alt={nextSong.title} />
                     </button>
                   ) : (

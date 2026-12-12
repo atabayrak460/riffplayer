@@ -33,7 +33,7 @@ function renderBar() {
 // the (also rendered, just CSS-hidden) desktop bar's identical content.
 
 beforeEach(() => {
-  usePlayerStore.setState({ currentSong: null, playing: false, currentTime: 0, duration: 0, queue: [], queueIndex: -1 });
+  usePlayerStore.setState({ currentSong: null, playing: false, currentTime: 0, duration: 0, queue: [], queueIndex: -1, shuffle: false, repeatMode: 'off' });
 });
 
 describe('PlayerBar', () => {
@@ -56,8 +56,8 @@ describe('PlayerBar', () => {
       const bar = compactBar();
       expect(bar.getByText('Test Song')).toBeInTheDocument();
       expect(bar.getByText('Test Artist')).toBeInTheDocument();
-      expect(bar.getByTitle('Play')).toBeInTheDocument();
-      expect(bar.getByTitle('Next')).toBeInTheDocument();
+      expect(bar.getByRole('button', { name: 'Play' })).toHaveAttribute('aria-label', 'Play');
+      expect(bar.getByRole('button', { name: 'Next' })).toHaveAttribute('aria-label', 'Next');
     });
 
     it('toggling play does not expand the sheet', () => {
@@ -81,6 +81,17 @@ describe('PlayerBar', () => {
       // Unlike the old mobile-only sheet, this now also opens on desktop
       // (no hardware volume keys there), so it needs its own volume control.
       expect(sheet.getByRole('slider', { name: /volume/i })).toBeInTheDocument();
+    });
+
+    it('announces the active shuffle and repeat controls', () => {
+      usePlayerStore.setState({ shuffle: true, repeatMode: 'one' });
+      renderBar();
+      fireEvent.click(compactBar().getByText('Test Song'));
+      const sheet = within(screen.getByTestId('mobile-expanded-sheet'));
+
+      expect(sheet.getByRole('button', { name: 'Shuffle' })).toHaveAttribute('aria-pressed', 'true');
+      expect(sheet.getByRole('button', { name: 'Repeat: one' })).toHaveAttribute('aria-pressed', 'true');
+      expect(sheet.getByRole('button', { name: 'Close' })).toHaveAttribute('aria-label', 'Close');
     });
 
     it('the expanded player closes via its close button', () => {
