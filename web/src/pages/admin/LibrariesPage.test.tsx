@@ -5,6 +5,7 @@ import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { LibrariesPage } from './LibrariesPage';
 import * as subsonic from '../../api/subsonic';
+import { useToastStore } from '../../store/toast';
 
 const libs = [
   { id: 1, name: 'Music', path: '/music', scanning: false },
@@ -24,6 +25,7 @@ const row = (name: string) => screen.getByText(name).closest('div.group') as HTM
 
 beforeEach(() => {
   vi.restoreAllMocks();
+  useToastStore.getState().dismiss();
   vi.spyOn(subsonic, 'adminGetLibraries').mockResolvedValue(libs as never);
   vi.spyOn(subsonic, 'adminAddLibrary').mockResolvedValue({ id: 3 } as never);
   vi.spyOn(subsonic, 'adminDeleteLibrary').mockResolvedValue(undefined as never);
@@ -123,15 +125,14 @@ describe('LibrariesPage — scanning and removing', () => {
     expect(within(row('Podcasts')).getByRole('button', { name: 'Scanning…' })).toBeDisabled();
   });
 
-  it('alerts the server\'s message when the scan is refused (e.g. already running)', async () => {
-    const alertSpy = vi.spyOn(window, 'alert').mockImplementation(() => {});
+  it('shows the server\'s message in a toast when the scan is refused', async () => {
     vi.spyOn(subsonic, 'adminScanLibrary').mockRejectedValue(new Error('A scan is already running'));
     renderPage();
     await screen.findByText('Music');
 
     await userEvent.click(within(row('Music')).getByRole('button', { name: '⟳ Scan' }));
 
-    await waitFor(() => expect(alertSpy).toHaveBeenCalledWith('A scan is already running'));
+    await waitFor(() => expect(useToastStore.getState().message).toBe('A scan is already running'));
     // and the button comes back so the user can retry
     expect(await within(row('Music')).findByRole('button', { name: '⟳ Scan' })).toBeEnabled();
   });

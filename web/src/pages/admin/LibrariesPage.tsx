@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { adminGetLibraries, adminAddLibrary, adminDeleteLibrary, adminScanLibrary } from '../../api/subsonic';
+import { useToastStore } from '../../store/toast';
 
 export function LibrariesPage() {
   const qc = useQueryClient();
@@ -28,7 +29,7 @@ export function LibrariesPage() {
       // of the same library with a 409, caught below.
       qc.invalidateQueries({ queryKey: ['admin-libraries'] });
     } catch (err) {
-      alert(err instanceof Error ? err.message : 'Failed to start scan');
+      useToastStore.getState().show(err instanceof Error ? err.message : 'Failed to start scan');
     } finally {
       setScanning(null);
     }
